@@ -17,3 +17,8 @@ This collection includes content for interacting with OpenStack clouds.
 - os_projects
 - os_ratings
 - os_volumes
+
+## Upper constraints
+
+Set `os_upper_constraints_file` to override the default upper constraints
+for all roles, or to `""` to disable them.

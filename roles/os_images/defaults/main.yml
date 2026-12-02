@@ -12,8 +12,8 @@ os_images_dib_venv: "{{ os_images_venv }}"
 # State of python dependencies.
 os_images_package_state: present
 
-# Use Caracal upper constraints
-os_images_upper_constraints_file: https://releases.openstack.org/constraints/upper/2025.1
+# Upper constraints file for installation of Python dependencies.
+os_images_upper_constraints_file: "{{ os_upper_constraints_file | default('https://releases.openstack.org/constraints/upper/2026.1') }}"
 
 # Upper constraints file for installation of DIB to build images.
 os_images_dib_upper_constraints_file: ""

@@ -4,6 +4,7 @@
     {{ openstack }} rating module list -f json
   register: modules
   changed_when: false
+  check_mode: false
 
 - name: Enable hashmap module
   ansible.builtin.command: >
@@ -16,6 +17,7 @@
     {{ openstack }} rating hashmap service list -f json
   register: hashmap_services
   changed_when: false
+  check_mode: false
 
 - name: Create hashmap services
   vars:
@@ -31,6 +33,7 @@
     {{ openstack }} rating hashmap group list -f json
   register: hashmap_groups
   changed_when: false
+  check_mode: false
 
 - name: Create hashmap groups
   vars:
@@ -51,6 +54,7 @@
     {{ openstack }} rating hashmap service list -f json
   register: hashmap_services
   changed_when: false
+  check_mode: false
 
 # List again to get IDs of created groups.
 - name: List hashmap groups
@@ -58,6 +62,7 @@
     {{ openstack }} rating hashmap group list -f json
   register: hashmap_groups
   changed_when: false
+  check_mode: false
 
 - name: List hashmap fields
   vars:
@@ -67,6 +72,7 @@
   loop: "{{ os_ratings_hashmap_field_mapping_services }}"
   register: hashmap_fields
   changed_when: false
+  check_mode: false
 
 # Field mappings
 
@@ -90,6 +96,7 @@
   loop: "{{ os_ratings_hashmap_service_mapping_services }}"
   register: hashmap_mappings
   changed_when: false
+  check_mode: false
 
 - name: Create hashmap service mappings
   vars:

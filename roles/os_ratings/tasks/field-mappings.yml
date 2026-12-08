@@ -13,6 +13,7 @@
     {{ openstack }} rating hashmap field list -f json {{ service_id }}
   register: hashmap_field
   changed_when: false
+  check_mode: false
 
 - name: List hashmap field mappings
   vars:
@@ -21,6 +22,7 @@
     {{ openstack }} rating hashmap mapping list -f json --field-id {{ field_id }}
   register: hashmap_mappings
   changed_when: false
+  check_mode: false
 
 - name: Create hashmap field mappings
   vars:
